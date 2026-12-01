@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tudorofka Save Editor</title>
+    <link rel="icon" href="/imgs/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="modal-backdrop hidden" id="uploadModal">
+        <div class="modal-card">
+            <h3 data-i18n="modalTitle">Обнаружены новые файлы</h3>
+            <p data-i18n="modalDesc">Как вы хотите открыть загружаемые файлы?</p>
+            <div class="modal-buttons">
+                <button id="modalAppendBtn" class="btn-primary" data-i18n="modalAppend">Добавить к открытым</button>
+                <button id="modalReplaceBtn" class="btn-danger" data-i18n="modalReplace">Очистить прошлую
+                    сессию</button>
+                <button id="modalCancelBtn" class="btn-secondary" data-i18n="modalCancel">Отмена</button>
+            </div>
+        </div>
+    </div>
+    <div class="drag-overlay" id="dragOverlay">
+        <div class="drag-overlay__content">
+            <h2 data-i18n="overlayTitle">Отпустите файлы для загрузки</h2>
+            <p data-i18n="overlayDesc">Вы сможете выбрать: добавить в текущую сессию или заменить ее</p>
+        </div>
+    </div>
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-controls">
+            <button id="welcomeLangBtn" class="btn-secondary">RU</button>
+            <button id="welcomeThemeBtn" class="btn-secondary">🌙</button>
+        </div>
+
+        <div class="hero-drop-zone" id="mainDropZone">
+            <div class="hero-drop-zone__icon">📁</div>
+            <h2 data-i18n="heroTitle">Редактор сохранений</h2>
+            <p class="sub-text" data-i18n="heroSubtext">Перетащите сюда файлы <code>.json</code> / <code>.txt</code> или
+                всю папку с сохранением</p>
+
+            <div class="upload-actions">
+                <input type="file" id="mainFileInput" multiple accept=".json,.txt" class="hidden-input">
+                <input type="file" id="mainFolderInput" webkitdirectory directory multiple class="hidden-input">
+
+                <button type="button" onclick="document.getElementById('mainFileInput').click()" class="btn-primary"
+                    data-i18n="selectFiles">Выбрать файлы</button>
+                <button type="button" onclick="document.getElementById('mainFolderInput').click()" class="btn-secondary"
+                    data-i18n="selectFolder">Выбрать папку</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="appContainer">
+        <div class="top-bar">
+            <div class="file-tabs" id="fileTabs"></div>
+            <div class="global-actions">
+                <button id="langToggleBtn" class="btn-secondary">🌐 RU</button>
+                <button id="themeToggleBtn" class="btn-secondary">🌙 Темная тема</button>
+
+                <input type="file" id="topFileInput" multiple accept=".json,.txt" class="hidden-input">
+                <input type="file" id="topFolderInput" webkitdirectory directory multiple class="hidden-input">
+
+                <button type="button" onclick="document.getElementById('topFileInput').click()" class="btn-secondary"
+                    data-i18n="addFiles">+ Файлы</button>
+                <button type="button" onclick="document.getElementById('topFolderInput').click()" class="btn-secondary"
+                    data-i18n="addFolder">+ Папку</button>
+
+                <button id="downloadActiveBtn" class="btn-secondary" data-i18n="downloadActive">Скачать этот
+                    файл</button>
+                <button id="downloadAllBtn" class="btn-primary" data-i18n="downloadAll">Скачать все</button>
+                <button id="closeAllBtn" class="btn-danger" data-i18n="closeAll">Закрыть все</button>
+            </div>
+        </div>
+        <div class="main-workspace" id="mainWorkspace"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
